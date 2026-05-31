@@ -1,0 +1,178 @@
+═══════════════════════════════════════════════════════════════════════════════
+    تکلیف عملی لایه انتقال - شبکه‌های کامپیوتری
+    Isfahan University of Technology - Computer Networks
+    Dr. Ali Fanian - Spring 1405
+═══════════════════════════════════════════════════════════════════════════════
+
+📂 FOLDER STRUCTURE:
+───────────────────────────────────────────────────────────────────────────────
+
+🔴 👈 START HERE:
+   └─ 00_START_HERE.md          [خلاصه کامل و نقطه شروع]
+
+📖 DOCUMENTATION (راهنماها):
+   ├─ QUICK_START.md            [شروع سریع - 5 دقیقه]
+   ├─ README.md                 [نحوه اجرا]
+   ├─ QUESTIONS_AND_ROADMAP.md  [سوال‌نامه و نقشه راه]
+   ├─ WIRESHARK_GUIDE.md        [تجزیه Wireshark]
+   ├─ ANSWERS_TEMPLATE.md       [قالب پاسخ‌ها]
+   └─ hping3_GUIDE.sh           [راهنمای hping3]
+
+🐍 PROGRAMS (برنامه‌های Python):
+   ├─ server.py                 [سرور TCP]
+   └─ client.py                 [کلاینت TCP]
+
+📊 OUTPUT FILES (فایل‌های خروجی):
+   ├─ pcap1.Q                   [Handshake capture]
+   ├─ pcap2.Q                   [Messages capture]
+   ├─ pcap3.Q                   [Termination capture]
+   ├─ pcap5_A.Q                 [RST packet capture]
+   ├─ pcap5_B.Q                 [Graceful close - optional]
+   └─ answers.pdf               [تمام پاسخ‌ها]
+
+───────────────────────────────────────────────────────────────────────────────
+
+📋 READING ORDER:
+───────────────────────────────────────────────────────────────────────────────
+
+1️⃣  00_START_HERE.md             ← شروع اینجا!
+2️⃣  QUICK_START.md               ← مراحل سریع
+3️⃣  README.md                    ← نحوه اجرا
+4️⃣  QUESTIONS_AND_ROADMAP.md     ← جزئیات tasks
+5️⃣  WIRESHARK_GUIDE.md           ← تجزیه traffic
+6️⃣  hping3_GUIDE.sh              ← Task 5
+
+───────────────────────────────────────────────────────────────────────────────
+
+🚀 QUICK START (2 دقیقه):
+───────────────────────────────────────────────────────────────────────────────
+
+نصب:
+  $ sudo apt install wireshark-qt hping3
+
+اجرای برنامه‌ها:
+  Terminal 1: $ python server.py
+  Terminal 2: $ python client.py
+
+Wireshark:
+  1. Loopback interface را انتخاب کنید
+  2. فیلتر: tcp.port == 65400
+  3. Start capturing
+
+───────────────────────────────────────────────────────────────────────────────
+
+📊 TASKS CHECKLIST:
+───────────────────────────────────────────────────────────────────────────────
+
+Task 1: TCP Handshake
+  ☐ برنامه‌ها اجرا → pcap1.Q ذخیره → 4 سوال جواب
+
+Task 2: Messages
+  ☐ پیام‌ها ارسال → pcap2.Q ذخیره → 3 سوال جواب
+
+Task 3: Connection Termination
+  ☐ Ctrl+C اتصال ببندید → pcap3.Q ذخیره → 4 سوال جواب
+
+Task 4: TCP Header Fields
+  ☐ جدول A (Client) ← pcap3 مبنا
+  ☐ جدول B (Server)
+
+Task 5: hping3 Tool
+  ☐ pcap5_A.Q (RST packet)
+  ☐ pcap5_B.Q (Graceful close - اختیاری)
+
+Final:
+  ☐ تمام پاسخ‌ها → answers.pdf
+  ☐ فایل‌های کامل → HW3_StudentID_TransportLayer.zip
+  ☐ سامانه یکتا ارسال
+
+───────────────────────────────────────────────────────────────────────────────
+
+📝 FILE DETAILS:
+───────────────────────────────────────────────────────────────────────────────
+
+server.py (2.3 KB):
+  • TCP Socket on 127.0.0.1:65400
+  • Accepts connections
+  • Threading for simultaneous communication
+  • Sends and receives messages
+
+client.py (1.5 KB):
+  • Connects to server
+  • Bidirectional communication
+  • Threaded receive and send
+  • Handles disconnection
+
+QUICK_START.md (5.1 KB):
+  • 30-second overview
+  • Quick reference
+  • FAQs
+  • Checklist
+
+QUESTIONS_AND_ROADMAP.md (7.0 KB):
+  • 5 complete tasks
+  • Detailed questions
+  • Step-by-step roadmap
+  • Deliverables list
+
+WIRESHARK_GUIDE.md (3.5 KB):
+  • How to analyze each task
+  • Expected values
+  • Flag explanations
+  • Common patterns
+
+───────────────────────────────────────────────────────────────────────────────
+
+🎯 KEY INFORMATION:
+───────────────────────────────────────────────────────────────────────────────
+
+Port:              65400
+Interface:         Loopback (127.0.0.1)
+Wireshark Filter:  tcp.port == 65400
+Protocol:          TCP
+Threading:         Yes (simultaneous communication)
+Graceful Close:    4-way handshake
+Abrupt Close:      RST flag
+
+───────────────────────────────────────────────────────────────────────────────
+
+⚠️  IMPORTANT NOTES:
+───────────────────────────────────────────────────────────────────────────────
+
+✓ نام‌گذاری دقیق: HW3_StudentID_TransportLayer.zip
+✓ تنها از Loopback استفاده کنید (نه Any)
+✓ فیلتر Wireshark: tcp.port == 65400
+✓ تمام پاسخ‌ها: کامل + اسکرین‌شات + توضیح
+✓ PDF: یک فایل واحد
+✓ Deadline: به دقت رعایت کنید
+✓ تقلب: ممنوع - هر دو طرف صفر می‌گیرند
+✓ کمک: از دستیار درس بخواهید
+
+───────────────────────────────────────────────────────────────────────────────
+
+📞 SUPPORT:
+───────────────────────────────────────────────────────────────────────────────
+
+Questions/Issues:  @r_afsharzadeh (بله)
+Submission:        سامانه یکتا (نه ایمیل/پیام‌رسان)
+Assignment:        HW3 - Transport Layer
+
+───────────────────────────────────────────────────────────────────────────────
+
+✨ NEXT STEPS:
+───────────────────────────────────────────────────────────────────────────────
+
+1. این فایل را می‌خوانید (تا الان) ✓
+2. 00_START_HERE.md را بخوانید
+3. QUICK_START.md را دنبال کنید
+4. برنامه‌های Python را اجرا کنید
+5. Wireshark را شروع کنید
+6. Tasks را یکی یکی انجام دهید
+7. پاسخ‌ها را دقیق بنویسید
+8. فایل‌ها را ارسال کنید
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Good luck! موفق و پیروز باشید! 🎯
+
+═══════════════════════════════════════════════════════════════════════════════
