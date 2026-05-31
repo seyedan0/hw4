@@ -1,0 +1,748 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>HW4</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="37158620-197e-8050-95c2-e86466896ca9" class="page sans"><header><h1 class="page-title" dir="auto">HW4</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="37158620-197e-8010-85dc-c1544f4a0a3b" class=""><br/>جواب تکلیف عملی</h1></div><div style="display:contents" dir="auto"><h3 id="37158620-197e-8072-8630-cba722370672" class="">Task 1: تجزیه TCP Handshake (pcap1.Q)</h3></div><div style="display:contents" dir="auto"><p id="37158620-197e-80af-9f03-c399843a7433" class=""><strong>سوال A: سه پکت Handshake را شناسایی کنید</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80b5-8bb3-f42315dc80e5" class="">پکت 1 - SYN (درخواست برقراری اتصال):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8081-a362-e3d9f5c66e9c" class="bulleted-list"><li style="list-style-type:disc">منبع: Client (127.0.0.1 : 36404)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80d9-b545-d1dfbb13550f" class="bulleted-list"><li style="list-style-type:disc">مقصد: Server (127.0.0.1 : 65400)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80bc-95c1-c2ca4c5a6748" class="bulleted-list"><li style="list-style-type:disc">Flags: SYN</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8070-8d97-c398ef12ea57" class="bulleted-list"><li style="list-style-type:disc">Seq: 0</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8033-b02d-fe0b17058b4b" class="bulleted-list"><li style="list-style-type:disc">Ack: 0</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8097-bb97-dbfdaa304d97" class="bulleted-list"><li style="list-style-type:disc">منظور: کلاینت درخواست برقراری اتصال می‌دهد</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-8013-8c57-c7f689c8c001" class="">پکت 2 - SYN-ACK (تایید و درخواست معکوس):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8016-9ac2-f09b41c0e5de" class="bulleted-list"><li style="list-style-type:disc">منبع: Server (127.0.0.1 : 65400)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-802c-9b22-ee8527f6c882" class="bulleted-list"><li style="list-style-type:disc">مقصد: Client (127.0.0.1 : 36404)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80e0-83af-e183fd009388" class="bulleted-list"><li style="list-style-type:disc">Flags: SYN, ACK</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8021-9a9a-e25f25ff50df" class="bulleted-list"><li style="list-style-type:disc">Seq: 0</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8050-a738-d454e55e22e0" class="bulleted-list"><li style="list-style-type:disc">Ack: 1</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8095-bc29-f685a7e7a32e" class="bulleted-list"><li style="list-style-type:disc">منظور: سرور تایید می‌کند و درخواست خودش را می‌فرستد</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-8032-87f7-d4056aacad86" class="">پکت 3 - ACK (تایید نهایی):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8037-9d01-cc8cf1c9e2a5" class="bulleted-list"><li style="list-style-type:disc">منبع: Client (127.0.0.1 : 36404)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8088-9211-c95fbc48fe5c" class="bulleted-list"><li style="list-style-type:disc">مقصد: Server (127.0.0.1 : 65400)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-805b-bb06-d6063c46e1aa" class="bulleted-list"><li style="list-style-type:disc">Flags: ACK</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80a6-9b17-f73c9c026954" class="bulleted-list"><li style="list-style-type:disc">Seq: 1</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80fc-9c92-c031ba4fba7e" class="bulleted-list"><li style="list-style-type:disc">Ack: 1</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8044-bf73-c792723ee33f" class="bulleted-list"><li style="list-style-type:disc">منظور: کلاینت تایید می‌کند و اتصال برقرار می‌شود</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8037-9c5d-dfa06cca1630"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-800c-8f3f-f9ab9b79b571" class=""><strong>سوال B: مقادیر Seq و Ack</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8049-97fe-e3e624ceaa60" class="">پکت 1 (SYN):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80b4-9d79-d2c1c785b26b" class="bulleted-list"><li style="list-style-type:disc">Sequence Number: 0</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80ec-8a61-dfb411ca8164" class="bulleted-list"><li style="list-style-type:disc">Acknowledgement Number: 0 (هنوز هیچ داده‌ای دریافت نشده)</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-800c-ba4e-d8b8d81fdcd1" class="">پکت 2 (SYN-ACK):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-802a-ba0f-e2b6e3e84d5d" class="bulleted-list"><li style="list-style-type:disc">Sequence Number: 0 (سرور شماره‌ی ترتیبی خودش را می‌فرستد)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80a3-9424-e16b8a99c93b" class="bulleted-list"><li style="list-style-type:disc">Acknowledgement Number: 1 (Seq_پکت1 + 1 = 0 + 1 = 1)</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-80cb-a0b4-fbed11bac267" class="">پکت 3 (ACK):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8040-abc1-ea0145c8f8a8" class="bulleted-list"><li style="list-style-type:disc">Sequence Number: 1 (Seq_پکت1 + 1 = 0 + 1 = 1)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8075-a653-d1cf075d05f7" class="bulleted-list"><li style="list-style-type:disc">Acknowledgement Number: 1 (Seq_پکت2 + 1 = 0 + 1 = 1)</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8059-b242-c1b985430531"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-8064-9e35-c2a4125780ba" class=""><strong>سوال C: انواع مختلف Sequence/Ack Numbers</strong></p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-804b-b0d3-ef5f07669c49" class="bulleted-list"><li style="list-style-type:disc"><strong>Sequence Number:</strong> هر بایت داده‌ای که ارسال می‌شود یک شماره‌ی ترتیبی دارد. اگر 5 بایت داده ارسال شود، Seq بعدی 5 واحد افزایش می‌یابد.</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80af-9cb1-d32b4864b83a" class="bulleted-list"><li style="list-style-type:disc"><strong>Acknowledgement Number:</strong> برای تایید دریافت داده‌ها، Ack برابر است با (آخرین Seq دریافت‌شده + تعداد بایت‌های دریافت‌شده). این سیستم برای کنترل جریان و تشخیص پکت‌های گم‌شده استفاده می‌شود.</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80f8-9652-ec34bb433b22" class="bulleted-list"><li style="list-style-type:disc"><strong>در Handshake:</strong> Seq شماره‌ی اولیه تصادفی است و Ack تایید این شماره است.</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-80ef-ad37-fcc3a963fc21"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-801b-82a6-eca4c6a6262d" class=""><strong>سوال D: آیا مقادیر در اجرا‌های مختلف تغییر می‌کنند؟</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8072-af0f-c744c5c91115" class="">پاسخ: بله</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80ed-a4d3-cbea95e7d017" class="">دلیل:</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80da-93ab-fc9cfcaa787a" class="bulleted-list"><li style="list-style-type:disc">Sequence Number اولیه (ISN - Initial Sequence Number) هر بار تصادفی انتخاب می‌شود برای دلایل امنیتی و جلوگیری از حملات TCP.</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80a8-8c95-d60ac48cf05f" class="bulleted-list"><li style="list-style-type:disc">در اجرای دوم، مقادیر Seq مختلف خواهد بود، اما الگو (Seq=0 و Ack=1) یکسان می‌ماند.</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-80c9-a231-c3e66dc4ed26"/></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8002-8c4e-e19c7c4a76cc"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-8009-b73d-d192d2d05d1b" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="37158620-197e-80a1-985b-c8ea38c2988b" class="">Task 2: تبادل پیام‌ها (pcap2.Q)</h3></div><div style="display:contents" dir="auto"><p id="37158620-197e-807a-9a0d-f0a42f30a41f" class=""><strong>سوال A: برای هر پیام چند پکت ارسال می‌شود؟</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8097-a871-c5eb3f6cfaa5" class="">برای هر پیام، معمولاً 2 پکت ارسال می‌شود:</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-809c-992a-cd88a34d8f15" class="">پیام 1 (کلاینت → سرور &quot;salam&quot;):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8010-a98f-d4ed3ae888f0" class="bulleted-list"><li style="list-style-type:disc">پکت 1: [PSH, ACK] - داده‌های واقعی (5 بایت)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-802b-8aad-ee0e18b58589" class="bulleted-list"><li style="list-style-type:disc">پکت 2: [ACK] - تایید سرور برای دریافت</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-806f-b3dc-fe562f499dc2" class="">پیام 2 (سرور → کلاینت):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-808e-ba94-cc149bcb4265" class="bulleted-list"><li style="list-style-type:disc">پکت 1: [PSH, ACK] - داده‌های واقعی</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80ad-a725-c1db3a0b61ba" class="bulleted-list"><li style="list-style-type:disc">پکت 2: [ACK] - تایید کلاینت</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-805a-91c2-cf3ab0ef00af" class=""><strong>نکته:</strong> برخی اوقات اگر داده‌ی کم باشد، ACK و PSH در یک پکت ترکیب می‌شود.</p></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8058-8e8c-c8be4383c72f"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-8073-92c5-c67c71d7e6e5" class=""><strong>سوال B: فلگ PSH کی set می‌شود؟ منظور آن؟</strong></p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8084-9c63-c9c768470209" class="bulleted-list"><li style="list-style-type:disc"><strong>PSH (Push) flag:</strong><div style="display:contents" dir="auto"><ul id="37158620-197e-8095-ac91-e70a5f20e2c3" class="bulleted-list"><li style="list-style-type:circle">زمان set شدن: هنگام ارسال داده‌های واقعی</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-803b-a33d-fb9a7f815c9d" class="bulleted-list"><li style="list-style-type:circle">منظور: به گیرنده اطلاع می‌دهد که &quot;این داده‌ها فوری است، آنها را بلافاصله به برنامه‌ی کاربری تحویل بده&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8044-99d7-e46d9ba39a6c" class="bulleted-list"><li style="list-style-type:circle">بدون PSH: داده‌ها ممکن است در بافر باقی بمانند و منتظر شوند تا بافر پر شود</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-808d-9ab4-db4091f7681a"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-805f-8fc4-dc5c92dbb15b" class=""><strong>سوال C: نحوه تغییر Seq و Ack در پکت‌های data</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8079-8b0b-fb48297ee7b3" class="">جدول تغییرات (pcap2.Q):</p></div><div style="display:contents" dir="ltr"><table id="37158620-197e-8021-a67c-cd235209db8d" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="37158620-197e-803f-bc7e-f592d8662fc6"><th id="fgKp" class="simple-table-header-color simple-table-header">پکت</th><th id="lVER" class="simple-table-header-color simple-table-header">جهت</th><th id="UZ;?" class="simple-table-header-color simple-table-header">Seq</th><th id="M^Tw" class="simple-table-header-color simple-table-header">Ack</th><th id="yO=|" class="simple-table-header-color simple-table-header">Flags</th><th id="od_W" class="simple-table-header-color simple-table-header">داده</th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="37158620-197e-803d-912f-ee1f931d093c"><td id="fgKp" class="">1</td><td id="lVER" class="">Client → Server</td><td id="UZ;?" class="">1</td><td id="M^Tw" class="">1</td><td id="yO=|" class="">PSH, ACK</td><td id="od_W" class="">5 بایت (&quot;salam&quot;)</td></tr></div><div style="display:contents" dir="ltr"><tr id="37158620-197e-80cb-9600-fef10af59523"><td id="fgKp" class="">2</td><td id="lVER" class="">Server → Client</td><td id="UZ;?" class="">1</td><td id="M^Tw" class="">6</td><td id="yO=|" class="">ACK</td><td id="od_W" class="">0 (تنها تایید)</td></tr></div><div style="display:contents" dir="ltr"><tr id="37158620-197e-8016-8fab-e0d855120cbd"><td id="fgKp" class="">3</td><td id="lVER" class="">Server → Client</td><td id="UZ;?" class="">1</td><td id="M^Tw" class="">6</td><td id="yO=|" class="">PSH, ACK</td><td id="od_W" class="">6 بایت</td></tr></div><div style="display:contents" dir="ltr"><tr id="37158620-197e-809a-89c9-c8e68c879867"><td id="fgKp" class="">4</td><td id="lVER" class="">Client → Server</td><td id="UZ;?" class="">6</td><td id="M^Tw" class="">7</td><td id="yO=|" class="">ACK</td><td id="od_W" class="">0 (تایید)</td></tr></div><div style="display:contents" dir="ltr"><tr id="37158620-197e-805f-a2ac-eaa48dd7bfcd"><td id="fgKp" class="">...</td><td id="lVER" class="">...</td><td id="UZ;?" class="">...</td><td id="M^Tw" class="">...</td><td id="yO=|" class="">...</td><td id="od_W" class="">...</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><p id="37158620-197e-80da-ad24-fd97113600bd" class=""><strong>نکته:</strong> Ack نشان‌دهنده‌ی آخرین بایت دریافت‌شده + 1 است. مثلاً اگر 5 بایت دریافت شود، Ack = 1 + 5 = 6</p></div><div style="display:contents" dir="auto"><hr id="37158620-197e-80f7-96d1-feae6577de01"/></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8026-86c3-c4fa3c353462"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-80e0-9e5d-cbc10b6d17a2" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="37158620-197e-808b-ab54-c6bef3d7cfd1" class="">Task 3: بستن اتصال (pcap3.Q)</h3></div><div style="display:contents" dir="auto"><p id="37158620-197e-807c-a961-dc4d75492efd" class=""><strong>سوال A: دو روش بستن TCP را توضیح دهید</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80de-9c76-e1cb9a9aa0b8" class=""><strong>روش 1 - Graceful Close (4-way / Normal Close):</strong><br/>مراحل:</p></div><div style="display:contents" dir="auto"><ol type="1" id="37158620-197e-8075-a410-d4b0bd403139" class="numbered-list" start="1"><li>Client → Server: FIN + ACK (درخواست بستن)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="37158620-197e-8040-91a0-f62e56437d29" class="numbered-list" start="2"><li>Server → Client: ACK (تایید دریافت FIN)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="37158620-197e-80fd-bdbe-ea493a4e964f" class="numbered-list" start="3"><li>Server → Client: FIN + ACK (سرور هم بستن را تایید می‌کند)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="37158620-197e-80c9-ba31-cffc33dcc9ce" class="numbered-list" start="4"><li>Client → Server: ACK (تایید نهایی)</li></ol></div><div style="display:contents" dir="auto"><p id="37158620-197e-806f-8f62-ee6e6f842147" class="">مزایا:</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80dc-9b81-f30ae3baab58" class="bulleted-list"><li style="list-style-type:disc">تمام داده‌ها محفوظ منتقل می‌شوند</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80b0-84cc-eb9808cda28b" class="bulleted-list"><li style="list-style-type:disc">هر دو طرف خودشان تصمیم می‌گیرند</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-805b-a713-fd6a440ea92b" class="bulleted-list"><li style="list-style-type:disc">هیچ داده‌ی گم نمی‌شود</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-8041-9898-f36c497caa7d" class=""><strong>روش 2 - Abrupt Close (RST - Reset):</strong><br/>مراحل:</p></div><div style="display:contents" dir="auto"><ol type="1" id="37158620-197e-8092-a314-d83945f8ba33" class="numbered-list" start="1"><li>یک طرف: RST flag ارسال می‌کند</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="37158620-197e-80de-b1c0-f604f9528554" class="numbered-list" start="2"><li>اتصال بلافاصله بسته می‌شود</li></ol></div><div style="display:contents" dir="auto"><p id="37158620-197e-80dc-a7ad-cde531fae66a" class="">مزایا/معایب:</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80d0-a893-ddbfafc046a3" class="bulleted-list"><li style="list-style-type:disc">بسیار سریع است</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8089-93d4-c74cfd5eaafe" class="bulleted-list"><li style="list-style-type:disc">اما ممکن است داده‌های در حال ارسال از دست بروند</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-808a-a1a0-c84b540de03d" class="bulleted-list"><li style="list-style-type:disc">زمانی استفاده می‌شود که خطا رخ دهد یا اتصال معطل باشد</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8020-ae77-c705dd0f88e3"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-80f7-b6bb-faf601d001db" class=""><strong>سوال B: کدام روش استفاده شده است؟</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80d4-8071-d311a95066b7" class="">پاسخ: <strong>Graceful Close (4-way)</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8080-bc23-c701b003dc5a" class="">دلیل:</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8059-aeb2-df247bd8ef43" class="bulleted-list"><li style="list-style-type:disc">در pcap3.Q سه پکت FIN + ACK و ACK دیده می‌شود</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8012-bd42-fe1bb8aeef6e" class="bulleted-list"><li style="list-style-type:disc">این الگوی استاندارد 4-way handshake برای بستن است</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-804d-b53c-f5970c5ef783" class="bulleted-list"><li style="list-style-type:disc">Seq و Ack مقادیر متوقع‌شده را دارند</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8086-9659-e1e01e49de7d"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-80c8-a4cd-e5ed0cf4f999" class=""><strong>سوال C: پکت‌های بستن اتصال را شناسایی کنید</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8085-a488-d6926b4160d5" class="">پکت 1 (FIN + ACK):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80a7-8835-c26dc04e27ff" class="bulleted-list"><li style="list-style-type:disc">جهت: Client → Server (127.0.0.1:36404 → 127.0.0.1:65400)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8029-9c69-da17e3de9655" class="bulleted-list"><li style="list-style-type:disc">Flags: FIN, ACK</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80ae-b189-f135471abc2d" class="bulleted-list"><li style="list-style-type:disc">Seq: 1</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8061-b9d3-fda0c2fbcaea" class="bulleted-list"><li style="list-style-type:disc">Ack: 1</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8070-af58-e65488a64a77" class="bulleted-list"><li style="list-style-type:disc">منظور: کلاینت درخواست بستن می‌کند</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-80c8-b105-c2391067e437" class="">پکت 2 (FIN + ACK):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80d7-8b72-ce4a0f9dab14" class="bulleted-list"><li style="list-style-type:disc">جهت: Server → Client (127.0.0.1:65400 → 127.0.0.1:36404)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-805c-8c27-dfc4b3ef8f4a" class="bulleted-list"><li style="list-style-type:disc">Flags: FIN, ACK</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8050-b172-dcff0c8c5005" class="bulleted-list"><li style="list-style-type:disc">Seq: 1</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80fb-a3fa-db56701db8aa" class="bulleted-list"><li style="list-style-type:disc">Ack: 2 (Seq پکت قبل + 1)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8004-aab8-e2eccf9a8189" class="bulleted-list"><li style="list-style-type:disc">منظور: سرور بستن را تایید می‌کند و خود FIN می‌فرستد</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-80fa-b103-f695837795a1" class="">پکت 3 (ACK):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8029-a7fb-f21409c11f03" class="bulleted-list"><li style="list-style-type:disc">جهت: Client → Server (127.0.0.1:36404 → 127.0.0.1:65400)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-809f-bd4f-f9a51ba87005" class="bulleted-list"><li style="list-style-type:disc">Flags: ACK</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-807f-a1d7-e6fe14df37cd" class="bulleted-list"><li style="list-style-type:disc">Seq: 2</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8048-8d4b-d881dd7bc1d0" class="bulleted-list"><li style="list-style-type:disc">Ack: 2</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80be-afd9-c8afe3452bf9" class="bulleted-list"><li style="list-style-type:disc">منظور: کلاینت تایید نهایی می‌کند</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-80bc-adf0-f88259e80709"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-809c-a292-e0c02d3f4ec2" class=""><strong>سوال D: مدت TIME_WAIT و علت آن (امتیاز اضافی)</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8056-ac84-efe25087c738" class="">مدت زمان: حدود 60 ثانیه (MSL × 2، که MSL معمولاً 30 ثانیه است)</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80da-8577-ec9e48fddc4f" class="">علت:</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-803f-8a2b-c6d3b123f284" class="bulleted-list"><li style="list-style-type:disc">برای اطمینان از رسیدن آخرین ACK به سرور</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-807c-9054-df31e13484b0" class="bulleted-list"><li style="list-style-type:disc">برای جلوگیری از برخورد با بسته‌های تاخیری از اتصال قبلی</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-808e-a17c-eb05d937b49f" class="bulleted-list"><li style="list-style-type:disc">اگر Client دوباره درخواست بستن بفرستد، Server می‌تواند تجدید کند</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-80ca-8adf-d572b369a31f"/></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8054-b0a6-eb1ad6866946"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-8016-9d0d-eff657597eea" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="37158620-197e-8029-818d-f91c6d6e8bd6" class="">Task 4: محاسبه TCP Header Fields</h3></div><div style="display:contents" dir="auto"><p id="37158620-197e-80a2-82e1-c42fa834918a" class=""><strong>داده‌های شناخته شده:</strong></p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-800b-8cde-c2eaa83318ac" class="bulleted-list"><li style="list-style-type:disc">آخرین پکت قبل از ارسال &quot;IUT&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-801c-bc34-c0835bbb5a22" class="bulleted-list"><li style="list-style-type:disc">دو سناریو: A (Client ارسال)، B (Server ارسال)</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-80c0-b76f-f7d04950fee3" class=""><strong>سناریو A - Client ارسال می‌کند:</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8047-b85c-c78812b595a5" class="">Source Port: 36404<br/>Destination Port: 65400<br/>Sequence Number: 6 (بعد از داده‌های قبلی)<br/>Acknowledgement Number: 1 (یا بیشتر بسته به داده‌های دریافت‌شده)<br/>Flags: PSH, ACK<br/>Window Size: 128 (یا 65536 بسته به تنظیمات)<br/>Checksum: [محاسبه‌شده توسط سیستم]</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-802c-b6b2-e997146ef58c" class=""><strong>توضیح:</strong></p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-801b-9144-d461f3db064b" class="bulleted-list"><li style="list-style-type:disc">Seq = 6: چون قبل‌تر 5 بایت (&quot;salam&quot;) ارسال شده بود، حالا Seq شروع از 6 است</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80a5-be7b-c9188aaf3d62" class="bulleted-list"><li style="list-style-type:disc">Ack: تایید آخرین داده‌ی دریافت‌شده از سرور</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8044-9328-eecd86b96562"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-800a-b769-d3b74af31714" class=""><strong>سناریو B - Server ارسال می‌کند:</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80c8-9f07-c0960479f6c1" class="">Source Port: 65400<br/>Destination Port: 36404<br/>Sequence Number: 1 (یا بیشتر بسته به داده‌های ارسالی قبلی)<br/>Acknowledgement Number: 6 (Seq کلاینت + طول داده)<br/>Flags: PSH, ACK<br/>Window Size: 128 (یا 65536)<br/>Checksum: [محاسبه‌شده توسط سیستم]</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-800f-a337-ee3c2628cf5a" class=""><strong>توضیح:</strong></p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-805c-8dbe-eb387fc8cc7c" class="bulleted-list"><li style="list-style-type:disc">Source Port: 65400 (پورت سرور)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-800a-a51e-df8956a11d3c" class="bulleted-list"><li style="list-style-type:disc">Destination Port: 36404 (پورت کلاینت)</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80b5-b41d-da2dac6aa555" class="bulleted-list"><li style="list-style-type:disc">Ack = 6: تایید دریافت تمام داده‌های کلاینت (تا بایت 6)</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-8072-a443-f578656ca5f1"/></div><div style="display:contents" dir="auto"><hr id="37158620-197e-80fb-9fcc-e39c22483ef4"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-8000-ab4b-c83a5d48d844" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="37158620-197e-809e-b8f7-f3aaa92668b2" class="">Task 5: استفاده از hping3</h3></div><div style="display:contents" dir="auto"><p id="37158620-197e-807b-957d-eb09bf601b34" class=""><strong>قسمت A: ارسال RST Packet (pcap5_A.Q)</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80b1-ad30-d581cd3afce8" class="">دستور استفاده شده:<br/>sudo hping3 -c 1 -R -S 36918 -p 65400 127.0.0.1</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8000-8563-fcb12ffc7023" class=""><strong>اصلاح:</strong> دستور صحیح باید بود:<br/>sudo hping3 -c 1 -R -s 36918 -p 65400 127.0.0.1</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80d5-8777-ce34508f825b" class=""><strong>نتیجه‌ی مشاهده شده:</strong></p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8043-a397-dffe6d528c9b" class="bulleted-list"><li style="list-style-type:disc">یک پکت با flags [SYN, RST] ارسال شد</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80be-8ce9-e851d10762b2" class="bulleted-list"><li style="list-style-type:disc">Seq: 0</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80a2-9243-dd3755f052d3" class="bulleted-list"><li style="list-style-type:disc">این پکت یک اتصال را بلافاصله می‌بندد</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8033-b835-cc890735fa71" class="bulleted-list"><li style="list-style-type:disc">در Wireshark دیده می‌شود که RST توسط hping3 ارسال می‌شود</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8077-be73-f492537aa1f5" class="bulleted-list"><li style="list-style-type:disc">هر connection در حال‌ِ waiting بلافاصله بسته می‌شود</li></ul></div><div style="display:contents" dir="auto"><hr id="37158620-197e-80c0-bf2d-fd1b74fc4e02"/></div><div style="display:contents" dir="auto"><p id="37158620-197e-8003-a44c-ddaf78207292" class=""><strong>قسمت B: بستن با Graceful Close (pcap5_B.Q)</strong></p></div><div style="display:contents" dir="auto"><p id="37158620-197e-8043-8318-dd5ed412066c" class="">دستورات استفاده شده:</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80fd-a656-cf3a98993db1" class="">Step 1 - FIN + ACK (ارسال درخواست بستن):<br/>sudo hping3 -c 1 -F -A -s 51962 -p 65400 127.0.0.1</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80a1-a77a-f78f03bad315" class=""><strong>نتیجه:</strong></p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8035-ae3d-f2447f98b2b4" class="bulleted-list"><li style="list-style-type:disc">Packet 1: [FIN, ACK] - Seq=1, Ack=1</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-8003-b922-f2d8320beaa2" class="">Step 2 - منتظر response سرور (خودکار):</p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8036-b692-daead1e1194b" class="bulleted-list"><li style="list-style-type:disc">Packet 2: [ACK] - از سرور</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8013-928e-d7abdbec6c0c" class="bulleted-list"><li style="list-style-type:disc">Packet 3: [FIN, ACK] - سرور درخواست بستن می‌فرستد</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-8037-b6bd-f1c05dc312a7" class="">Step 3 - ACK نهایی:<br/>sudo hping3 -c 1 -A -s 51962 -p 65400 127.0.0.1</p></div><div style="display:contents" dir="auto"><p id="37158620-197e-80d9-aa13-dc93ca61106c" class=""><strong>نتیجه:</strong></p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80f1-ad11-cfef1bffca70" class="bulleted-list"><li style="list-style-type:disc">Packet 4: [ACK] - تایید نهایی</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-80a4-ba35-fe32b2b5b96b" class=""><strong>خصوصیات مشاهده شده:</strong></p></div><div style="display:contents" dir="auto"><ul id="37158620-197e-8069-ac2c-debff46756b8" class="bulleted-list"><li style="list-style-type:disc">4 پکت: FIN+ACK، ACK، FIN+ACK، ACK</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80f5-a69d-e8028952df4d" class="bulleted-list"><li style="list-style-type:disc">Graceful close انجام شد</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80c2-8924-fe49e2bf0306" class="bulleted-list"><li style="list-style-type:disc">Sequence و Acknowledgement numbers صحیح تغییر کردند</li></ul></div><div style="display:contents" dir="auto"><ul id="37158620-197e-80ae-b306-e9bad8d862e3" class="bulleted-list"><li style="list-style-type:disc">اتصال بدون از دست رفتن داده بسته شد</li></ul></div><div style="display:contents" dir="auto"><p id="37158620-197e-8029-8f04-d860effd600c" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

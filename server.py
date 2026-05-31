@@ -40,12 +40,12 @@ def start_server():
                 client_socket, client_address = server_socket.accept()
                 print(f"Connected to {client_address}")
 
-                # Handle client in a separate thread for simultaneous communication
+           
                 client_thread = threading.Thread(target=handle_client, args=(client_socket, client_address))
                 client_thread.daemon = True
                 client_thread.start()
 
-                # Main thread can also send messages
+        
                 threading.Thread(target=send_messages, args=(client_socket, client_address), daemon=True).start()
 
             except KeyboardInterrupt:

@@ -26,11 +26,11 @@ def start_client():
         client_socket.connect((HOST, PORT))
         print(f"Connected to server at {HOST}:{PORT}")
 
-        # Start receiving thread
+      
         receive_thread = threading.Thread(target=receive_messages, args=(client_socket,), daemon=True)
         receive_thread.start()
 
-        # Send messages from main thread
+        
         while True:
             try:
                 message = input()
